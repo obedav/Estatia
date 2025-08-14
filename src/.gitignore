@@ -1,0 +1,34 @@
+# .NET Build outputs
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# Environment files
+appsettings.Production.json
+appsettings.Development.json
+*.env
+
+# Database
+*.db
+*.sqlite
+
+# Logs
+*.log
+logs/
+
+# NuGet
+*.nupkg
+packages/

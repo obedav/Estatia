@@ -1,0 +1,54 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36301.6 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Estatia.Domain", "..\src\Estatia.Domain\Estatia.Domain.csproj", "{D18C2ED4-AF1C-4C4C-A6F7-026935208633}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Estatia.Infrastructure", "..\src\Estatia.Infrastructure\Estatia.Infrastructure.csproj", "{9A54C752-98A6-46EA-997A-DF8C5E21DDD5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Estatia.Api", "..\src\Estatia.Api\Estatia.Api.csproj", "{540FF01B-7E2B-4BC1-ABF3-B20F75F7CD22}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Estatia.Shared", "..\src\Estatia.Shared\Estatia.Shared.csproj", "{2799EBD4-B8F6-4466-B381-94EF23E63F97}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Estatia.Application", "..\src\Estatia.Application\Estatia.Application.csproj", "{51BEEC07-8295-42BE-B0B2-BA181E7E632E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		docker-compose.yml = docker-compose.yml
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D18C2ED4-AF1C-4C4C-A6F7-026935208633}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D18C2ED4-AF1C-4C4C-A6F7-026935208633}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D18C2ED4-AF1C-4C4C-A6F7-026935208633}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D18C2ED4-AF1C-4C4C-A6F7-026935208633}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9A54C752-98A6-46EA-997A-DF8C5E21DDD5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9A54C752-98A6-46EA-997A-DF8C5E21DDD5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9A54C752-98A6-46EA-997A-DF8C5E21DDD5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9A54C752-98A6-46EA-997A-DF8C5E21DDD5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{540FF01B-7E2B-4BC1-ABF3-B20F75F7CD22}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{540FF01B-7E2B-4BC1-ABF3-B20F75F7CD22}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{540FF01B-7E2B-4BC1-ABF3-B20F75F7CD22}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{540FF01B-7E2B-4BC1-ABF3-B20F75F7CD22}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2799EBD4-B8F6-4466-B381-94EF23E63F97}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2799EBD4-B8F6-4466-B381-94EF23E63F97}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2799EBD4-B8F6-4466-B381-94EF23E63F97}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2799EBD4-B8F6-4466-B381-94EF23E63F97}.Release|Any CPU.Build.0 = Release|Any CPU
+		{51BEEC07-8295-42BE-B0B2-BA181E7E632E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{51BEEC07-8295-42BE-B0B2-BA181E7E632E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{51BEEC07-8295-42BE-B0B2-BA181E7E632E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{51BEEC07-8295-42BE-B0B2-BA181E7E632E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {43CDE4F0-8E0F-42F0-A5A9-CBAB9FD4A4E6}
+	EndGlobalSection
+EndGlobal
