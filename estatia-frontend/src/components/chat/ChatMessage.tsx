@@ -8,7 +8,7 @@ interface ChatMessageProps {
   primaryColor?: string
 }
 
-export function ChatMessage({ message, primaryColor = "#2563eb" }: ChatMessageProps) {
+export function ChatMessage({ message, primaryColor = "#1e2a4a" }: ChatMessageProps) {
   const isBot = message.role === 'assistant'
   const isUser = message.role === 'user'
 

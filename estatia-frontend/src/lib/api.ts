@@ -7,8 +7,7 @@ class ApiClient {
 
   constructor() {
     this.client = axios.create({
-      // Updated to use HTTPS (your backend runs on 7034 HTTPS)
-      baseURL: process.env.NEXT_PUBLIC_API_URL || 'https://localhost:7034',
+      baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5034',
       headers: {
         'Content-Type': 'application/json',
       },
@@ -82,21 +81,19 @@ class ApiClient {
   // AUTHENTICATION METHODS
   // =====================
   async login(credentials: LoginRequest): Promise<AuthResponse> {
-    console.log('🚀 Attempting login...');
-    const response: AxiosResponse<AuthResponse> = await this.client.post('/api/Auth/login', credentials);
-    
-    console.log('📋 Login response:', response.data);
-    
-    // Handle the actual response structure from your backend
-    if (response.data && response.data.token) {
-      this.setToken(response.data.token);
-      // Store user data
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('user', JSON.stringify(response.data.user));
+    const response = await this.client.post('/api/Auth/login', credentials);
+
+    // Backend returns ApiResponse<AuthResponse>: { success, message, data: { token, user, ... } }
+    const apiResponse = response.data;
+    const authData = apiResponse.data || apiResponse;
+
+    if (authData.token) {
+      this.setToken(authData.token);
+      if (typeof window !== 'undefined' && authData.user) {
+        localStorage.setItem('user', JSON.stringify(authData.user));
       }
-      console.log('✅ Login successful');
     }
-    return response.data;
+    return apiResponse;
   }
 
   async register(userData: RegisterRequest): Promise<AuthResponse> {
@@ -299,6 +296,114 @@ class ApiClient {
     // This maps to conversations with lead captured
     const response = await this.client.get('/api/Conversation?leadCaptured=true');
     return { success: true, data: response.data.data || [] };
+  }
+
+  // =====================
+  // AUTH EXTENDED METHODS
+  // =====================
+  async forgotPassword(email: string): Promise<any> {
+    const response = await this.client.post('/api/Auth/forgot-password', { email });
+    return response.data;
+  }
+
+  async resetPassword(token: string, password: string): Promise<any> {
+    const response = await this.client.post('/api/Auth/reset-password', { token, password });
+    return response.data;
+  }
+
+  async verifyEmail(token: string): Promise<any> {
+    const response = await this.client.post(`/api/Auth/verify-email?token=${token}`);
+    return response.data;
+  }
+
+  async updateProfile(profileData: any): Promise<any> {
+    const response = await this.client.put('/api/Auth/profile', profileData);
+    return response.data;
+  }
+
+  async changePassword(currentPassword: string, newPassword: string): Promise<any> {
+    const response = await this.client.post('/api/Auth/change-password', {
+      currentPassword,
+      newPassword
+    });
+    return response.data;
+  }
+
+  // =====================
+  // VERIFICATION METHODS
+  // =====================
+  async submitAgentVerification(formData: FormData): Promise<any> {
+    const response = await this.client.post('/api/Verification/agent', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    });
+    return response.data;
+  }
+
+  async getVerificationStatus(): Promise<any> {
+    const response = await this.client.get('/api/Verification/status');
+    return response.data;
+  }
+
+  async submitPropertyVerification(propertyId: string, formData: FormData): Promise<any> {
+    const response = await this.client.post(`/api/Property/${propertyId}/verification`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    });
+    return response.data;
+  }
+
+  // =====================
+  // REVIEW METHODS
+  // =====================
+  async getReviews(targetType: 'agent' | 'property', targetId: string, params?: any): Promise<any> {
+    const endpoint = targetType === 'property'
+      ? `/api/Property/${targetId}/reviews`
+      : `/api/Agent/${targetId}/reviews`;
+    const response = await this.client.get(endpoint, { params });
+    return response.data;
+  }
+
+  async getReviewStats(targetType: 'agent' | 'property', targetId: string): Promise<any> {
+    const endpoint = targetType === 'property'
+      ? `/api/Property/${targetId}/reviews/stats`
+      : `/api/Agent/${targetId}/reviews/stats`;
+    const response = await this.client.get(endpoint);
+    return response.data;
+  }
+
+  async submitReview(targetType: 'agent' | 'property', targetId: string, reviewData: any): Promise<any> {
+    const endpoint = targetType === 'property'
+      ? `/api/Property/${targetId}/reviews`
+      : `/api/Agent/${targetId}/reviews`;
+    const response = await this.client.post(endpoint, reviewData);
+    return response.data;
+  }
+
+  async voteOnReview(reviewId: string, vote: 'helpful' | 'not-helpful'): Promise<any> {
+    const response = await this.client.post(`/api/Reviews/${reviewId}/vote`, { vote });
+    return response.data;
+  }
+
+  async respondToReview(reviewId: string, content: string): Promise<any> {
+    const response = await this.client.post(`/api/Reviews/${reviewId}/respond`, { content });
+    return response.data;
+  }
+
+  // =====================
+  // SAVED SEARCH METHODS
+  // =====================
+  async saveSearch(name: string, filters: any): Promise<any> {
+    const response = await this.client.post('/api/Search/saved', { name, filters });
+    return response.data;
+  }
+
+  async getSavedSearches(): Promise<any> {
+    const response = await this.client.get('/api/Search/saved');
+    return response.data;
+  }
+
+  async deleteSavedSearch(searchId: string): Promise<any> {
+    const response = await this.client.delete(`/api/Search/saved/${searchId}`);
+    return response.data;
   }
 }
 

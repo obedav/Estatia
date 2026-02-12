@@ -30,7 +30,7 @@ export default function SettingsPage() {
   })
 
   const [botSettings, setBotSettings] = useState({
-    botName: 'Estatia Assistant',
+    botName: 'Ancerlarins Assistant',
     greeting: 'Hello! I\'m here to help you find your perfect property. How can I assist you today?',
     responseStyle: 'professional',
     leadCaptureEnabled: true,

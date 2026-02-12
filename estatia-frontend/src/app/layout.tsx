@@ -6,7 +6,7 @@ import { ReduxProvider } from '@/components/providers/ReduxProvider'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Estatia - Real Estate GPT Chatbot',
+  title: 'Ancerlarins - Real Estate GPT Chatbot',
   description: 'AI-powered chatbot for real estate agencies and agents',
 }
 

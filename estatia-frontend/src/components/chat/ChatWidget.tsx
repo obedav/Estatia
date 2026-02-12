@@ -24,8 +24,8 @@ interface ChatWidgetProps {
 
 export const ChatWidget: React.FC<ChatWidgetProps> = ({
   position = 'bottom-right',
-  primaryColor = '#3b82f6',
-  companyName = 'Estatia',
+  primaryColor = '#1e2a4a',
+  companyName = 'Ancerlarins',
   welcomeMessage = 'Hi! I\'m here to help you find your perfect property. How can I assist you today?',
   placeholderText = 'Type your message...'
 }) => {

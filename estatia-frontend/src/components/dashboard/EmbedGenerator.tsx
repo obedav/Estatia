@@ -15,7 +15,7 @@ export function EmbedGenerator() {
   const [config, setConfig] = useState<EmbedConfig>({
     agentName: 'Real Estate Assistant',
     greeting: "Hello! I'm here to help you find your perfect property. How can I assist you today?",
-    primaryColor: '#2563eb',
+    primaryColor: '#1e2a4a',
     position: 'bottom-right',
     showBranding: true
   })
@@ -25,13 +25,13 @@ export function EmbedGenerator() {
   const generateEmbedCode = () => {
     const configJson = JSON.stringify(config, null, 2)
     
-    return `<!-- Estatia Chat Widget -->
-<div id="estatia-chat-widget"></div>
+    return `<!-- Ancerlarins Chat Widget -->
+<div id="ancerlarins-chat-widget"></div>
 <script>
-  window.estatiaConfig = ${configJson};
+  window.ancerlarinsConfig = ${configJson};
 </script>
 <script src="${typeof window !== 'undefined' ? window.location.origin : 'https://your-domain.com'}/widget.js" async></script>
-<!-- End Estatia Chat Widget -->`
+<!-- End Ancerlarins Chat Widget -->`
   }
 
   const generateReactCode = () => {
@@ -150,7 +150,7 @@ export function MyPage() {
                   onChange={(e) => handleConfigChange('showBranding', e.target.checked)}
                   className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                 />
-                <span className="ml-2 text-sm text-gray-700">Show "Powered by Estatia" branding</span>
+                <span className="ml-2 text-sm text-gray-700">Show "Powered by Ancerlarins" branding</span>
               </label>
             </div>
           </div>

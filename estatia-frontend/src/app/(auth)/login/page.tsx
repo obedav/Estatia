@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Bot } from 'lucide-react'
+import Image from 'next/image'
 import { LoginForm } from '@/components/forms/LoginForm'
 
 export default function LoginPage() {
@@ -8,9 +8,14 @@ export default function LoginPage() {
       <div className="max-w-md w-full space-y-8">
         {/* Header */}
         <div className="text-center">
-          <Link href="/" className="flex items-center justify-center">
-            <Bot className="h-12 w-12 text-blue-600" />
-            <span className="ml-2 text-2xl font-bold text-gray-900">Estatia</span>
+          <Link href="/" className="inline-flex items-center justify-center">
+            <Image
+              src="/images/logo-transparent.png"
+              alt="Ancerlarins"
+              width={100}
+              height={147}
+              className="h-20 w-auto object-contain"
+            />
           </Link>
         </div>
 

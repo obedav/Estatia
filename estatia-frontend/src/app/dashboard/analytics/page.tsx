@@ -2,12 +2,12 @@
 'use client'
 
 import { useState } from 'react'
-import DashboardLayout from '@/components/dashboard/DashboardLayout'
+import { DashboardLayout } from '@/components/dashboard/DashboardLayout'
 import withAuth from '@/components/hoc/withAuth'
 import {
   ChartBarIcon,
-  TrendingUpIcon,
-  TrendingDownIcon,
+  ArrowTrendingUpIcon,
+  ArrowTrendingDownIcon,
   EyeIcon,
   UserGroupIcon,
   BuildingOfficeIcon,
@@ -44,7 +44,7 @@ const AnalyticsPage = () => {
   }
 
   const getChangeIcon = (current: number, previous: number) => {
-    return current > previous ? TrendingUpIcon : TrendingDownIcon
+    return current > previous ? ArrowTrendingUpIcon : ArrowTrendingDownIcon
   }
 
   const getChangeColor = (current: number, previous: number) => {
@@ -114,7 +114,7 @@ const AnalyticsPage = () => {
           <div className="mt-4 sm:mt-0">
             <select
               value={selectedPeriod}
-              onChange={(e) => setSelectedPeriod(e.target.value as any)}
+              onChange={(e) => setSelectedPeriod(e.target.value as '7d' | '30d' | '90d' | '1y')}
               className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="7d">Last 7 days</option>

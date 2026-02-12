@@ -9,6 +9,8 @@ interface AuthState {
   isAuthenticated: boolean
   isLoading: boolean
   error: string | null
+  successMessage: string | null
+  isEmailVerified: boolean
 }
 
 const initialState: AuthState = {
@@ -18,6 +20,8 @@ const initialState: AuthState = {
   isAuthenticated: false,
   isLoading: false,
   error: null,
+  successMessage: null,
+  isEmailVerified: false,
 }
 
 // Async thunks
@@ -119,6 +123,138 @@ export const initializeAuth = createAsyncThunk(
   }
 )
 
+// Forgot Password
+export const forgotPassword = createAsyncThunk(
+  'auth/forgotPassword',
+  async (email: string, { rejectWithValue }) => {
+    try {
+      const response = await fetch('/api/Auth/forgot-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      })
+
+      if (!response.ok) {
+        const error = await response.json()
+        throw new Error(error.message || 'Failed to send reset email')
+      }
+
+      return await response.json()
+    } catch (error: any) {
+      return rejectWithValue(
+        error.message || 'Failed to send password reset email'
+      )
+    }
+  }
+)
+
+// Reset Password
+export const resetPassword = createAsyncThunk(
+  'auth/resetPassword',
+  async ({ token, password }: { token: string; password: string }, { rejectWithValue }) => {
+    try {
+      const response = await fetch('/api/Auth/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token, password })
+      })
+
+      if (!response.ok) {
+        const error = await response.json()
+        throw new Error(error.message || 'Failed to reset password')
+      }
+
+      return await response.json()
+    } catch (error: any) {
+      return rejectWithValue(
+        error.message || 'Failed to reset password'
+      )
+    }
+  }
+)
+
+// Verify Email
+export const verifyEmail = createAsyncThunk(
+  'auth/verifyEmail',
+  async (token: string, { rejectWithValue }) => {
+    try {
+      const response = await fetch(`/api/Auth/verify-email?token=${token}`, {
+        method: 'POST'
+      })
+
+      if (!response.ok) {
+        const error = await response.json()
+        throw new Error(error.message || 'Failed to verify email')
+      }
+
+      return await response.json()
+    } catch (error: any) {
+      return rejectWithValue(
+        error.message || 'Failed to verify email'
+      )
+    }
+  }
+)
+
+// Update Profile
+export const updateProfile = createAsyncThunk(
+  'auth/updateProfile',
+  async (profileData: Partial<User> & { phone?: string; bio?: string; company?: string; location?: string }, { rejectWithValue }) => {
+    try {
+      const response = await fetch('/api/Auth/profile', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${localStorage.getItem('auth_token')}`
+        },
+        body: JSON.stringify(profileData)
+      })
+
+      if (!response.ok) {
+        const error = await response.json()
+        throw new Error(error.message || 'Failed to update profile')
+      }
+
+      return await response.json()
+    } catch (error: any) {
+      return rejectWithValue(
+        error.message || 'Failed to update profile'
+      )
+    }
+  }
+)
+
+// Change Password (for logged-in users)
+export const changePassword = createAsyncThunk(
+  'auth/changePassword',
+  async (
+    { currentPassword, newPassword }: { currentPassword: string; newPassword: string },
+    { rejectWithValue }
+  ) => {
+    try {
+      const response = await fetch('/api/Auth/change-password', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${localStorage.getItem('auth_token')}`
+        },
+        body: JSON.stringify({ currentPassword, newPassword })
+      })
+
+      if (!response.ok) {
+        const error = await response.json()
+        throw new Error(error.message || 'Failed to change password')
+      }
+
+      return await response.json()
+    } catch (error: any) {
+      return rejectWithValue(
+        error.message || 'Failed to change password'
+      )
+    }
+  }
+)
+
 const authSlice = createSlice({
   name: 'auth',
   initialState,
@@ -129,10 +265,14 @@ const authSlice = createSlice({
       state.refreshToken = null
       state.isAuthenticated = false
       state.error = null
+      state.successMessage = null
       apiClient.clearToken() // Ensure client token is also cleared
     },
     clearError: (state) => {
       state.error = null
+    },
+    clearSuccessMessage: (state) => {
+      state.successMessage = null
     },
     setUser: (state, action: PayloadAction<User>) => {
       state.user = action.payload
@@ -217,8 +357,86 @@ const authSlice = createSlice({
           state.isAuthenticated = true
         }
       })
+
+      // Forgot password cases
+      .addCase(forgotPassword.pending, (state) => {
+        state.isLoading = true
+        state.error = null
+        state.successMessage = null
+      })
+      .addCase(forgotPassword.fulfilled, (state) => {
+        state.isLoading = false
+        state.successMessage = 'Password reset email sent. Please check your inbox.'
+      })
+      .addCase(forgotPassword.rejected, (state, action) => {
+        state.isLoading = false
+        state.error = action.payload as string
+      })
+
+      // Reset password cases
+      .addCase(resetPassword.pending, (state) => {
+        state.isLoading = true
+        state.error = null
+        state.successMessage = null
+      })
+      .addCase(resetPassword.fulfilled, (state) => {
+        state.isLoading = false
+        state.successMessage = 'Password reset successful. You can now log in with your new password.'
+      })
+      .addCase(resetPassword.rejected, (state, action) => {
+        state.isLoading = false
+        state.error = action.payload as string
+      })
+
+      // Verify email cases
+      .addCase(verifyEmail.pending, (state) => {
+        state.isLoading = true
+        state.error = null
+      })
+      .addCase(verifyEmail.fulfilled, (state) => {
+        state.isLoading = false
+        state.isEmailVerified = true
+        state.successMessage = 'Email verified successfully!'
+      })
+      .addCase(verifyEmail.rejected, (state, action) => {
+        state.isLoading = false
+        state.error = action.payload as string
+      })
+
+      // Update profile cases
+      .addCase(updateProfile.pending, (state) => {
+        state.isLoading = true
+        state.error = null
+        state.successMessage = null
+      })
+      .addCase(updateProfile.fulfilled, (state, action) => {
+        state.isLoading = false
+        if (action.payload?.user || action.payload?.data) {
+          state.user = action.payload.user || action.payload.data
+        }
+        state.successMessage = 'Profile updated successfully!'
+      })
+      .addCase(updateProfile.rejected, (state, action) => {
+        state.isLoading = false
+        state.error = action.payload as string
+      })
+
+      // Change password cases
+      .addCase(changePassword.pending, (state) => {
+        state.isLoading = true
+        state.error = null
+        state.successMessage = null
+      })
+      .addCase(changePassword.fulfilled, (state) => {
+        state.isLoading = false
+        state.successMessage = 'Password changed successfully!'
+      })
+      .addCase(changePassword.rejected, (state, action) => {
+        state.isLoading = false
+        state.error = action.payload as string
+      })
   },
 })
 
-export const { clearAuth, clearError, setUser } = authSlice.actions
+export const { clearAuth, clearError, clearSuccessMessage, setUser } = authSlice.actions
 export default authSlice.reducer

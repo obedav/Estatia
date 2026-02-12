@@ -43,8 +43,20 @@ const fallbackActivity = [
   },
 ]
 
+// Type for API stats
+interface ApiStats {
+  totalProperties?: number
+  propertiesChange?: string
+  totalLeads?: number
+  leadsChange?: string
+  totalConversations?: number
+  conversationsChange?: string
+  conversionRate?: string
+  conversionRateChange?: string
+}
+
 // Helper function to map API stats to component format
-const mapApiStatsToComponentFormat = (apiStats: any) => {
+const mapApiStatsToComponentFormat = (apiStats: ApiStats | null) => {
   if (!apiStats) return fallbackStats
 
   return [
